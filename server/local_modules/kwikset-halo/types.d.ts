@@ -1,0 +1,78 @@
+export type Credentials = {
+    idToken: string;
+    accessToken: string;
+    refreshToken: string;
+};
+export type ApiConfig = {
+    host: string;
+    userAgent: string;
+    lockUserName: string;
+    lockUserDevice: string;
+};
+export type Home = {
+    useraccesslevelstatus: string;
+    createddate: string;
+    ownername: string;
+    homename: string;
+    homedescription: string;
+    homeid: string;
+    useraccesslevel: string;
+    email: string;
+};
+export type Device = {
+    modelnumber: string;
+    productfamily: string;
+    deviceconnectivitystatus: string;
+    sku: string;
+    serialnumber: string;
+    firmwarebundleversion: string;
+    firmwareupdateavailable: boolean;
+    forcefirmwareupdate: boolean;
+    batterystatus: string;
+    batterypercentage: number;
+    googlehomelockstatus: string;
+    googleunlockpinsetup: boolean;
+    deviceid: string;
+    devicename: string;
+    lockstatus: string;
+    activationstate: boolean;
+    firmwareversion: string;
+    googlehomesetup: boolean;
+    autolockstate: string;
+};
+export type Lock = {
+    audiostatus: string;
+    ledstatus: string;
+    securescreenstatus: string;
+    autolockstate: string;
+    autolockdelay: number;
+    lastupdatestatus: number;
+    batterystatus: string;
+    batterypercentage: number;
+    doorstatus: string;
+    locktamperstate: string;
+    securemodeenabled: string;
+    securemodeactive: string;
+    alexasetup: boolean;
+    alexahomelockstatus: string;
+    googlehomesetup: boolean;
+    googleunlockpinsetup: boolean;
+    googlehomelockstatus: string;
+    clearedeventhistorytimestamp: number;
+    bleadvertisement: string;
+    modelnumber: string;
+    productfamily: string;
+    sku: string;
+    serialnumber: string;
+    firmwarebundleversion: string;
+    firmwareupdateavailable: boolean;
+    forcefirmwareupdate: boolean;
+    devicetimezone: string;
+    timezoneID: string;
+    devicepic: string | null;
+    manufacturedate: number;
+    activationdate: number;
+    hardwarevariant: string;
+    lastLockStatusTime: number;
+};
+//# sourceMappingURL=types.d.ts.map

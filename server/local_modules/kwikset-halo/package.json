@@ -1,0 +1,33 @@
+{
+  "name": "kwikset-halo",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && cp package.json dist",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.26.0",
+    "@types/node": "^22.15.18",
+    "eslint": "^9.26.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.32.0",
+    "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "amazon-cognito-identity-js": "^6.3.15",
+    "aws-amplify": "^5.3.27",
+    "dotenv": "^16.5.0",
+    "fs": "^0.0.1-security",
+    "ip": "^2.0.1"
+  }
+}

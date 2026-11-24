@@ -1,0 +1,51 @@
+{
+  "name": "node-blink-security",
+  "version": "4.1.5",
+  "description": "A NodeJS module for the Blink Security Camera System",
+  "main": "index.js",
+  "types": "index.d.ts", 
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "nyc mocha --reporter spec"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madshall/node-blink-security.git"
+  },
+  "keywords": [
+    "blink",
+    "camera",
+    "security",
+    "system"
+  ],
+  "author": "Dmitry Ivanov <madshall.dev@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/madshall/node-blink-security/issues"
+  },
+  "homepage": "https://github.com/madshall/node-blink-security#readme",
+  "engines": {
+    "node": ">=6.0.0"
+  },
+  "dependencies": {
+    "htmlparser2": "^10.0.0",
+    "prompt-sync": "^4.2.0",
+    "request": "^2.88.0",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "chai": "^4.1.2",
+    "chai-as-promised": "^7.1.1",
+    "chai-http": "^4.3.0",
+    "dotenv": "^8.2.0",
+    "eslint": "^6.0.0",
+    "eslint-plugin-chai-friendly": "^0.5.0",
+    "istanbul": "^0.4.5",
+    "mocha": "^7.0.0",
+    "nyc": "^15.0.0",
+    "replay": "^2.1.4"
+  }
+}
