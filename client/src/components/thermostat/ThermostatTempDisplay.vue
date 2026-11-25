@@ -86,8 +86,9 @@ const onClickIncrease = () => {
 }
 
 .adjust {
-  font-size: 2rem;
+  font-size: 3rem;
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
 }
 </style>
