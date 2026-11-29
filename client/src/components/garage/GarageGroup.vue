@@ -10,19 +10,21 @@ const props = defineProps<{
 }>();
 const isLoading = ref(false);
 
-const getClosedStatus = () => {
-  return props.garages.every((g) => !g.open);
+const getGarageStatus = () => {
+  if (props.garages.every((g) => g.open)) return true;
+  if (props.garages.every((g) => !g.open)) return false;
+  return null; // Mixed open and closed states
 };
 
-const open = ref(!getClosedStatus());
+const open = ref(getGarageStatus());
 
 watchEffect(() => {
-  const currentClosedStatus = getClosedStatus();
-  console.log("current open status:", !currentClosedStatus);
+  const currentStatus = getGarageStatus();
+  console.log("current garage status:", currentStatus);
 
-  if (!currentClosedStatus !== open.value) {
-    console.log("closed status changed to", !currentClosedStatus);
-    open.value = !currentClosedStatus;
+  if (currentStatus !== open.value) {
+    console.log("status changed to", currentStatus);
+    open.value = currentStatus;
   }
 });
 
@@ -46,7 +48,7 @@ const onToggleAll = async () => {
     for (const garage of props.garages) {
       await onToggle(garage, value);
     }
-    open.value = !getClosedStatus();
+    open.value = getGarageStatus();
   } catch (error) {
     console.error("Failed to toggle garage:", error);
   }
@@ -58,7 +60,11 @@ const onToggleAll = async () => {
     <GroupCard
       :title="'Garages'"
       :open="false"
-      :options="{ on: 'Closed', off: 'Open', value: !open }"
+      :options="{
+        on: open === null ? 'Mixed' : 'Closed',
+        off: 'Open',
+        value: open == false || open === null ? true : false,
+      }"
       :loading="isLoading"
       @toggleValue="onToggleAll"
     >
