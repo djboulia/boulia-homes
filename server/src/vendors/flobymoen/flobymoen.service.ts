@@ -74,6 +74,10 @@ export class FloByMoenService implements OnModuleInit {
       return;
     }
 
+    // finally, start polling for device updates
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+    this.flo.startPollingProcess();
+
     this.initialized = true;
     console.log('flo initialization complete');
   }
