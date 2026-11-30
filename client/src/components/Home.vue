@@ -90,11 +90,22 @@ console.log("activeValves", activeValves.value);
   <div v-else>
     <HomeHeader :homes="homes" @onChange="activeHome = $event" />
 
-    <CameraGroup :cameras="activeCameras" />
-    <ThermostatGroup :thermostats="activeThermostats" />
-    <GarageGroup :garages="activeGarages" />
-    <LockGroup :locks="activeLocks" />
-    <WaterGroup :valves="activeValves" />
+    <div v-if="homes">
+      <CameraGroup :cameras="activeCameras" />
+      <ThermostatGroup :thermostats="activeThermostats" />
+      <GarageGroup :garages="activeGarages" />
+      <LockGroup :locks="activeLocks" />
+      <WaterGroup :valves="activeValves" />
+    </div>
+
+    <div v-else>
+      <p>No homes available!</p>
+      <p>
+        activeHome:
+        {{ activeHome }}
+      </p>
+      <p>homes: {{ JSON.stringify(homes) }}</p>
+    </div>
   </div>
 </template>
 
