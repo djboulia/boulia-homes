@@ -9,37 +9,39 @@ import LockGroup from "./lock/LockGroup.vue";
 import WaterGroup from "./water/WaterGroup.vue";
 import HomeHeader from "./home/HomeHeader.vue";
 
+const getHomeById = (homeId: string) => {
+  if (!homes.value) return null;
+  return homes.value.find((h) => h.id === homeId) || null;
+};
+
+const getActiveHomeId = () => homes.value?.[activeHome.value]?.id || "";
+
 const getThermostats = (homeId: string) => {
-  if (!homes.value) return [];
-  const home = homes.value.find((h) => h.id === homeId);
+  const home = getHomeById(homeId);
   if (!home) return [];
   return home.locations.flatMap((location) => location.thermostats || []);
 };
 
 const getCameras = (homeId: string) => {
-  if (!homes.value) return [];
-  const home = homes.value.find((h) => h.id === homeId);
+  const home = getHomeById(homeId);
   if (!home) return [];
   return home.locations.flatMap((location) => location.cameras || []);
 };
 
 const getGarages = (homeId: string) => {
-  if (!homes.value) return [];
-  const home = homes.value.find((h) => h.id === homeId);
+  const home = getHomeById(homeId);
   if (!home) return [];
   return home.locations.flatMap((location) => location.garages || []);
 };
 
 const getLocks = (homeId: string) => {
-  if (!homes.value) return [];
-  const home = homes.value.find((h) => h.id === homeId);
+  const home = getHomeById(homeId);
   if (!home) return [];
   return home.locations.flatMap((location) => location.locks || []);
 };
 
 const getValves = (homeId: string) => {
-  if (!homes.value) return [];
-  const home = homes.value.find((h) => h.id === homeId);
+  const home = getHomeById(homeId);
   if (!home) return [];
   return home.locations.flatMap((location) => location.waterValves || []);
 };
@@ -47,24 +49,18 @@ const getValves = (homeId: string) => {
 const deviceStore = useDeviceStore();
 const { isLoading, getHomes, homes } = storeToRefs(deviceStore);
 const activeHome = ref(0);
-const activeThermostats = ref(
-  getThermostats(homes.value?.[activeHome.value]?.id || ""),
-);
-const activeCameras = ref(
-  getCameras(homes.value?.[activeHome.value]?.id || ""),
-);
-const activeGarages = ref(
-  getGarages(homes.value?.[activeHome.value]?.id || ""),
-);
-const activeLocks = ref(getLocks(homes.value?.[activeHome.value]?.id || ""));
-const activeValves = ref(getValves(homes.value?.[activeHome.value]?.id || ""));
+const activeThermostats = ref(getThermostats(getActiveHomeId()));
+const activeCameras = ref(getCameras(getActiveHomeId()));
+const activeGarages = ref(getGarages(getActiveHomeId()));
+const activeLocks = ref(getLocks(getActiveHomeId()));
+const activeValves = ref(getValves(getActiveHomeId()));
 
 watchEffect(() => {
   if (isLoading.value) return;
 
   if (homes.value) {
     console.log("homes changed", homes.value);
-    const homeId = homes.value?.[activeHome.value]?.id;
+    const homeId = getActiveHomeId();
     if (homeId) {
       console.log("active home changed to:", homeId);
       activeThermostats.value = getThermostats(homeId);
