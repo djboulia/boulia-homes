@@ -60,6 +60,8 @@ const activeLocks = ref(getLocks(homes.value?.[activeHome.value]?.id || ""));
 const activeValves = ref(getValves(homes.value?.[activeHome.value]?.id || ""));
 
 watchEffect(() => {
+  if (isLoading.value) return;
+
   if (homes.value) {
     console.log("homes changed", homes.value);
     const homeId = homes.value?.[activeHome.value]?.id;
@@ -70,7 +72,11 @@ watchEffect(() => {
       activeGarages.value = getGarages(homeId);
       activeLocks.value = getLocks(homeId);
       activeValves.value = getValves(homeId);
+    } else {
+      console.error("No active home found for home: ", activeHome.value);
     }
+  } else {
+    console.error("No homes available");
   }
 });
 
