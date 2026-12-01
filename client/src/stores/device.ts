@@ -65,6 +65,8 @@ export const useDeviceStore = defineStore("device", () => {
   };
 
   watchEffect(async (onCleanup) => {
+    console.log("device watchEffect called");
+
     await refreshHomesData();
 
     // set a timer to refresh the data every minute
