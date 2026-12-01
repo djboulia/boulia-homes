@@ -7,29 +7,49 @@ import type { ThermostatData } from "~/models/thermostat.ts";
 import DropDownMenu from "../common/DropDownMenu.vue";
 import { ref, watchEffect } from "vue";
 
-const getThermostatMode = (thermostat: ThermostatData) => {
+type ThermostatMode = "OFF" | "ECO" | "HEAT" | "COOL";
+
+const currentMode = (thermostat: ThermostatData): ThermostatMode => {
   return thermostat.mode === "OFF"
-    ? [
+    ? "OFF"
+    : thermostat.eco
+      ? "ECO"
+      : thermostat.mode === "HEAT"
+        ? "HEAT"
+        : "COOL";
+};
+
+const validNextModes = (currentMod: ThermostatMode) => {
+  switch (currentMod) {
+    case "OFF":
+      return [
         { label: "HEAT", value: "HEAT" },
         { label: "COOL", value: "COOL" },
-      ]
-    : thermostat.eco
-      ? [
-          { label: "HEAT", value: "HEAT" },
-          { label: "COOL", value: "COOL" },
-          { label: "OFF", value: "OFF" },
-        ]
-      : thermostat.mode === "HEAT"
-        ? [
-            { label: "COOL", value: "COOL" },
-            { label: "ECO", value: "ECO" },
-            { label: "OFF", value: "OFF" },
-          ]
-        : [
-            { label: "HEAT", value: "HEAT" },
-            { label: "ECO", value: "ECO" },
-            { label: "OFF", value: "OFF" },
-          ];
+      ];
+    case "ECO":
+      return [
+        { label: "HEAT", value: "HEAT" },
+        { label: "COOL", value: "COOL" },
+        { label: "OFF", value: "OFF" },
+      ];
+    case "HEAT":
+      return [
+        { label: "COOL", value: "COOL" },
+        { label: "ECO", value: "ECO" },
+        { label: "OFF", value: "OFF" },
+      ];
+    default:
+      return [
+        { label: "HEAT", value: "HEAT" },
+        { label: "ECO", value: "ECO" },
+        { label: "OFF", value: "OFF" },
+      ];
+  }
+};
+
+const getThermostatMode = (thermostat: ThermostatData) => {
+  const mode = currentMode(thermostat);
+  return validNextModes(mode);
 };
 
 const props = defineProps<{
