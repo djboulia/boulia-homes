@@ -5,7 +5,6 @@ import type { CameraData } from "../models/camera";
 import type { ThermostatData } from "../models/thermostat";
 import * as HomeDevices from "../api/homedevices";
 import { useAuthStore } from "./auth";
-import { useRouter } from "vue-router";
 import type { LockData } from "../models/lock";
 import type { WaterData } from "../models/water";
 
@@ -28,7 +27,6 @@ export type HomeData = {
 export const useDeviceStore = defineStore("device", () => {
   // State
   const { accessToken, isAuthenticated, user } = useAuthStore();
-  const router = useRouter();
   const homes = ref<HomeData[] | null>(null);
   const isLoading = ref(true);
   const intervalId = ref<number | null>(null);
@@ -40,7 +38,7 @@ export const useDeviceStore = defineStore("device", () => {
     if (intervalId.value !== null) {
       clearInterval(intervalId.value);
     }
-    router.push("/login"); // Redirect to login page
+    window.location.href = "/login"; // hard redirect to login page to clear page state
   };
 
   const refreshHomesData = async () => {
@@ -49,6 +47,8 @@ export const useDeviceStore = defineStore("device", () => {
       authRequired();
       return;
     }
+
+    isLoading.value = true;
 
     // perform the async operation
     console.log("Fetching homes data...");
@@ -61,6 +61,7 @@ export const useDeviceStore = defineStore("device", () => {
 
     console.log("Fetched homes data:", result);
     homes.value = result;
+    isLoading.value = false;
   };
 
   watchEffect(async (onCleanup) => {
@@ -68,8 +69,6 @@ export const useDeviceStore = defineStore("device", () => {
 
     // set a timer to refresh the data every minute
     intervalId.value = setInterval(refreshHomesData, 60 * 1000);
-
-    isLoading.value = false;
 
     // cleanup the interval on component unmount
     onCleanup(() => {
