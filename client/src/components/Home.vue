@@ -47,7 +47,7 @@ const getValves = (homeId: string) => {
 };
 
 const deviceStore = useDeviceStore();
-const { isLoading, getHomes, homes } = storeToRefs(deviceStore);
+const { isLoading, homes } = storeToRefs(deviceStore);
 const activeHome = ref(0);
 const activeThermostats = ref(getThermostats(getActiveHomeId()));
 const activeCameras = ref(getCameras(getActiveHomeId()));
@@ -76,7 +76,7 @@ watchEffect(() => {
   }
 });
 
-console.log("getHomes", isLoading, getHomes, homes);
+console.log("device store", isLoading, homes);
 console.log("activeLocks", activeLocks.value);
 console.log("activeValves", activeValves.value);
 </script>
