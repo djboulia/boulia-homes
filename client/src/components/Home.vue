@@ -82,7 +82,9 @@ console.log("activeValves", activeValves.value);
 </script>
 
 <template>
-  <div v-if="isLoading"><VueSpinnerDots size="50" color="white" /></div>
+  <div v-if="isLoading && !homes">
+    <VueSpinnerDots size="50" color="white" />
+  </div>
   <div v-else>
     <HomeHeader :homes="homes" @onChange="activeHome = $event" />
 
