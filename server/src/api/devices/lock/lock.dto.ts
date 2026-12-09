@@ -5,13 +5,13 @@ export class LockDto {
     description: 'Device ID',
     example: '1234567890abcdef',
   })
-  readonly deviceId: string;
+  readonly deviceId!: string;
 
   @ApiProperty({
     description: 'Lock Name',
     example: 'Front Door Lock',
   })
-  readonly name: string;
+  readonly name!: string;
 
   @ApiProperty({
     description: 'Lock open state',
@@ -25,5 +25,5 @@ export class SetLockStateDto {
     description: 'Lock open state',
     example: true,
   })
-  readonly state: boolean;
+  readonly state!: boolean;
 }

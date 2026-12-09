@@ -5,19 +5,19 @@ export class GarageDoorDto {
     description: 'Device ID',
     example: '1234567890abcdef',
   })
-  readonly deviceId: string;
+  readonly deviceId!: string;
 
   @ApiProperty({
     description: 'Garage Door Name',
     example: 'Double Door',
   })
-  readonly name: string;
+  readonly name!: string;
 
   @ApiProperty({
     description: 'Garage door online state',
     example: true,
   })
-  readonly online: boolean;
+  readonly online!: boolean;
 
   @ApiProperty({
     description: 'Garage door open state',
@@ -31,5 +31,5 @@ export class SetStateDto {
     description: 'Garage door open state',
     example: true,
   })
-  readonly state: boolean;
+  readonly state!: boolean;
 }

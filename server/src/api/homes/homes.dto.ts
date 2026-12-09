@@ -10,13 +10,13 @@ export class LocationDto {
     description: 'Location ID',
     example: '1234567890abcdef',
   })
-  readonly id: string;
+  readonly id!: string;
 
   @ApiProperty({
     description: 'Location Name',
     example: 'First Floor',
   })
-  readonly name: string;
+  readonly name!: string;
 
   @ApiProperty({
     description: 'Location Cameras',
@@ -54,17 +54,17 @@ export class HomeDto {
     description: 'Home ID',
     example: '1234567890abcdef',
   })
-  readonly id: string;
+  readonly id!: string;
 
   @ApiProperty({
     description: 'Home Name',
     example: 'My Sweet Home',
   })
-  readonly name: string;
+  readonly name!: string;
 
   @ApiProperty({
     description: 'Home locations',
     example: LocationDto,
   })
-  readonly locations: LocationDto[];
+  readonly locations!: LocationDto[];
 }

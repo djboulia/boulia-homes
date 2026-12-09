@@ -5,55 +5,55 @@ export class CameraDto {
     description: 'Device ID',
     example: '1234567890abcdef',
   })
-  readonly deviceId: string;
+  readonly deviceId!: string;
 
   @ApiProperty({
     description: 'Camera Name',
     example: 'Front Door',
   })
-  readonly name: string;
+  readonly name!: string;
 
   @ApiProperty({
     description: 'Network Name',
     example: 'Home Network',
   })
-  readonly networkName: string;
+  readonly networkName!: string;
 
   @ApiProperty({
     description: 'Camera ID',
     example: 12345,
   })
-  readonly cameraId: string;
+  readonly cameraId!: string;
 
   @ApiProperty({
     description: 'Network ID',
     example: 12345,
   })
-  readonly networkId: number;
+  readonly networkId!: number;
 
   @ApiProperty({
     description: 'Camera armed state',
     example: true,
   })
-  readonly armed: boolean;
+  readonly armed!: boolean;
 
   @ApiProperty({
     description: 'Temperature',
     example: 72,
   })
-  readonly temperature: number;
+  readonly temperature!: number;
 
   @ApiProperty({
     description: 'Camera online state',
     example: true,
   })
-  readonly online: boolean;
+  readonly online!: boolean;
 
   @ApiProperty({
     description: 'Camera motion enabled',
     example: true,
   })
-  readonly motionEnabled: boolean;
+  readonly motionEnabled!: boolean;
 }
 
 export class SetNetworkStateDto {
@@ -61,7 +61,7 @@ export class SetNetworkStateDto {
     description: 'Camera armed state',
     example: true,
   })
-  readonly state: boolean;
+  readonly state!: boolean;
 }
 
 export class SetMotionStateDto {
@@ -69,5 +69,5 @@ export class SetMotionStateDto {
     description: 'Camera motion enabled state',
     example: true,
   })
-  readonly motion: boolean;
+  readonly motion!: boolean;
 }

@@ -7,13 +7,13 @@ export class ThermostatDto {
     description: 'Device ID',
     example: '1234567890abcdef',
   })
-  readonly deviceId: string;
+  readonly deviceId!: string;
 
   @ApiProperty({
     description: 'Thermostat Name',
     example: 'Living Room Thermostat',
   })
-  readonly name: string;
+  readonly name!: string;
 
   @ApiProperty({
     description: 'Thermostat Parent Name',
@@ -25,13 +25,13 @@ export class ThermostatDto {
     description: 'Thermostat Temperature in Fahrenheit',
     example: 72,
   })
-  readonly temperature: number;
+  readonly temperature!: number;
 
   @ApiProperty({
     description: 'Thermostat Target Temperature in Fahrenheit',
     example: 72,
   })
-  readonly targetTemperature: number | null;
+  readonly targetTemperature!: number | null;
 
   @ApiProperty({
     enum: NestThermostatMode,
@@ -39,31 +39,31 @@ export class ThermostatDto {
     example: 'HEAT',
   })
   @IsEnum(NestThermostatMode)
-  readonly mode: NestThermostatMode;
+  readonly mode!: NestThermostatMode;
 
   @ApiProperty({
     description: 'Current HVAC status',
     example: 'HEATING',
   })
-  readonly status: string;
+  readonly status!: string;
 
   @ApiProperty({
     description: 'Thermostat eco mode',
     example: true,
   })
-  readonly eco: boolean;
+  readonly eco!: boolean;
 
   @ApiProperty({
     description: 'Thermostat Eco heat temperature in Fahrenheit',
     example: 68,
   })
-  readonly ecoHeat: number;
+  readonly ecoHeat!: number;
 
   @ApiProperty({
     description: 'Thermostat Eco cool temperature in Fahrenheit',
     example: 76,
   })
-  readonly ecoCool: number;
+  readonly ecoCool!: number;
 }
 
 export enum DeviceTypes {
@@ -77,7 +77,7 @@ export class SetModeDto {
     example: 'HEAT',
   })
   @IsEnum(NestThermostatMode)
-  readonly mode: NestThermostatMode;
+  readonly mode!: NestThermostatMode;
 }
 
 export class SetTemperatureDto {
@@ -85,7 +85,7 @@ export class SetTemperatureDto {
     description: 'The temperature to set the thermostat to in Fahrenheit',
     example: 72,
   })
-  readonly temperatureF: number;
+  readonly temperatureF!: number;
 }
 
 export class SetEcoModeDto {
@@ -93,5 +93,5 @@ export class SetEcoModeDto {
     description: 'Whether to turn eco mode on or off',
     example: true,
   })
-  readonly on: boolean;
+  readonly on!: boolean;
 }

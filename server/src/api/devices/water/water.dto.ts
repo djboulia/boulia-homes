@@ -5,13 +5,13 @@ export class WaterDto {
     description: 'Device ID',
     example: '1234567890abcdef',
   })
-  readonly deviceId: string;
+  readonly deviceId!: string;
 
   @ApiProperty({
     description: 'Water Valve Name',
     example: 'Main Valve',
   })
-  readonly name: string;
+  readonly name!: string;
 
   @ApiProperty({
     description: 'Water valve open state',
@@ -25,5 +25,5 @@ export class SetWaterStateDto {
     description: 'Water valve open state',
     example: true,
   })
-  readonly state: boolean;
+  readonly state!: boolean;
 }
