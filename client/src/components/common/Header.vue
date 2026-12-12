@@ -28,11 +28,14 @@ const toggle = (value: any) => {
         @change="toggle"
       />
     </div>
-    <fa
-      class="toggleOpen"
-      :icon="open ? 'caret-up' : 'caret-down'"
-      @click="emit('toggleOpen')"
-    />
+    <div>
+      <fa
+        class="toggleOpen"
+        :icon="open ? 'caret-up' : 'caret-down'"
+        size="lg"
+        @click="emit('toggleOpen')"
+      />
+    </div>
   </div>
 </template>
 
@@ -47,13 +50,14 @@ const toggle = (value: any) => {
 }
 
 .title {
-  width: 150px;
-  min-width: 150px;
+  width: 120px;
+  min-width: 120px;
   text-align: left;
 }
 
 .toggleItem {
   width: 160px;
+  min-width: 120px;
   display: flex;
   gap: 10px;
   font-size: 0.75rem;
@@ -65,6 +69,7 @@ const toggle = (value: any) => {
 .toggleOpen {
   color: var(--pico-primary-background);
   cursor: pointer;
+  padding-left: 20px;
 }
 
 .toggleOpen:hover {
